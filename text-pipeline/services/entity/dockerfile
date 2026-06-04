@@ -1,0 +1,17 @@
+FROM python:3.10
+
+WORKDIR /app
+
+ENV PYTHONPATH=/app
+
+# Install system deps (spaCy needs these sometimes)
+RUN apt-get update && apt-get install -y gcc
+
+COPY common ./common
+COPY entity ./entity
+
+# Install spaCy + model
+RUN pip install --no-cache-dir kafka-python spacy && \
+    python -m spacy download en_core_web_sm
+
+CMD ["python", "entity/main.py"]

@@ -1,0 +1,16 @@
+FROM python:3.10
+
+WORKDIR /app
+
+ENV PYTHONPATH=/app
+
+RUN apt-get update && apt-get install -y gcc
+
+# Correct copies (from services context)
+COPY common ./common
+COPY sentiment ./sentiment
+
+RUN pip install --no-cache-dir kafka-python textblob && \
+    python -m textblob.download_corpora
+
+CMD ["python", "sentiment/main.py"]
